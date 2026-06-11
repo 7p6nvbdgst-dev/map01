@@ -1,85 +1,84 @@
 <!DOCTYPE html>
 <html>
-<title>行ってみたい場所ランキングマップ</title>
 <head>
-	<!-- 文字エンコーディングをUTF-8に設定（日本語などの文字化けを防ぐ） -->
-	<meta charset="utf-8">
+<meta charset="utf-8">
+<title>日本の綺麗な海マップ</title>
 
-	<!-- ブラウザのタブに表示されるページタイトル -->
-	<title>My First Web Map</title>
+<link href="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.js"></script>
 
-	<!-- MapLibre GLのスタイルシート（地図の見た目を定義） -->
-	<link href="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.css" rel="stylesheet">
-
-	<!-- 独自のスタイルシート（地図のサイズなどをカスタマイズ） -->
-	<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-	<!-- 地図を表示するための空のコンテナ（id="map"で識別） -->
-	<div id="map"></div>
+<div id="title">
+<h1>🌊 日本の綺麗な海マップ</h1>
+<p>クリックして海の魅力を見つけよう</p>
+</div>
 
-	<!-- MapLibre GLのJavaScriptライブラリを読み込む -->
-	<script src="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.js"></script>
+<div id="map"></div>
 
-	<script>
-		// ===== 地図の初期化 =====
-		// 新しい地図オブジェクトを作成
-		const map = new maplibregl.Map({
-			container: 'map',  // 地図を表示する要素のID
-			style: 'https://demotiles.maplibre.org/style.json',  // 地図のデザイン（背景地図）
-			center: [135.7586, 34.9855],  // 初期表示の中心座標 [経度, 緯度]（東京駅）
-			zoom: 2 // 初期ズームレベル（数字が大きいほど拡大）
-		});
+<script>
 
-		// ===== ナビゲーションコントロールの追加 =====
-		// 地図の右上にズームボタンと回転ボタンを追加
-		map.addControl(new maplibregl.NavigationControl());
+const map = new maplibregl.Map({
+container: 'map',
+style: 'https://tile.openstreetmap.jp/styles/osm-bright/style.json',
+center: [138,36],
+zoom: 4.5
+});
 
-		// ===== 行ってみたい場所ランキング =====
-const locations = [
-	{
-		lng: -74.0060,
-		lat: 40.7128,
-		name: "1位 ニューヨーク",
-		comment: "海外の街並みを見てみたい"
-	},
-	{
-		lng: 2.3522,
-		lat: 48.8566,
-		name: "2位 パリ",
-		comment: "エッフェル塔に行きたい"
-	},
-	{
-		lng: 151.2093,
-		lat: -33.8688,
-		name: "3位 シドニー",
-		comment: "海の景色がきれいそう"
-	}
+map.addControl(new maplibregl.NavigationControl());
+
+const spots = [
+{
+name:"与那覇前浜ビーチ",
+coords:[125.27,24.73],
+desc:"東洋一美しいとも呼ばれるビーチ",
+season:"おすすめ：夏"
+},
+{
+name:"川平湾",
+coords:[124.14,24.45],
+desc:"透明度抜群の絶景スポット",
+season:"おすすめ：春〜夏"
+},
+{
+name:"白良浜",
+coords:[135.34,33.68],
+desc:"白い砂浜が美しい海岸",
+season:"おすすめ：夏"
+},
+{
+name:"浄土ヶ浜",
+coords:[141.98,39.65],
+desc:"白い岩と青い海のコントラスト",
+season:"おすすめ：夏"
+},
+{
+name:"積丹岬",
+coords:[140.47,43.33],
+desc:"積丹ブルーで有名",
+season:"おすすめ：夏"
+}
 ];
 
-// ===== 複数マーカー追加 =====
-locations.forEach(loc => {
+spots.forEach(spot => {
 
-	new maplibregl.Marker()
-		.setLngLat([loc.lng, loc.lat])
-
-		.setPopup(
-			new maplibregl.Popup()
-				.setHTML(`
-					<h3>${loc.name}</h3>
-					<p>${loc.comment}</p>
-				`)
-		)
-
-		.addTo(map);
+new maplibregl.Marker({color:"#00bfff"})
+.setLngLat(spot.coords)
+.setPopup(
+new maplibregl.Popup().setHTML(`
+<h3>${spot.name}</h3>
+<p>${spot.desc}</p>
+<p>${spot.season}</p>
+`)
+)
+.addTo(map);
 
 });
 
-	</script>
+</script>
 
 </body>
-
 </html>
-
